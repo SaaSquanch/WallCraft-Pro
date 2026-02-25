@@ -904,15 +904,143 @@
     margin-top: 0.2rem;
   }
 
+
+  /* ── CAROUSEL (mobile) ── */
+  .carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    margin-top: 4rem;
+  }
+  .carousel-track {
+    display: flex;
+    transition: transform 0.4s ease;
+  }
+  .carousel-track .process-step,
+  .carousel-track .testimonial-card {
+    flex: 0 0 100%;
+    width: 100%;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .carousel-track .testimonial-card {
+    background: var(--dark);
+    text-align: left;
+  }
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mid);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .carousel-dot.active { background: var(--gold); }
+  .carousel-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .carousel-btn {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .carousel-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+    z-index: 200;
+  }
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--white);
+    transition: all 0.3s;
+    transform-origin: center;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,10,10,0.98);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .mobile-cta {
+    background: var(--gold);
+    color: var(--black);
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .mobile-only { display: none; }
+  .desktop-only { display: grid; }
+
   @media (max-width: 768px) {
     nav { padding: 1.2rem 1.5rem; }
     .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: flex; }
     section { padding: 4rem 1.5rem; }
     .hero-content { padding: 0 1.5rem; }
     .hero h1 { font-size: 3.5rem; }
     .hero-stats { left: 1.5rem; gap: 2rem; }
     .hero-accent { display: none; }
+    .mobile-only { display: block; }
+    .desktop-only { display: none !important; }
     .services-grid, .tiers-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .model-how-grid { grid-template-columns: 1fr !important; }
     .process-steps { grid-template-columns: repeat(2, 1fr); }
     .process-steps::before { display: none; }
     .clients-grid { grid-template-columns: 1fr; }
@@ -935,7 +1063,15 @@
     <li><a onclick="showPage('franchise')" id="nav-franchise">Franchise Opportunity</a></li>
     <li><a onclick="showPageAndScroll('corporate', '#contact')" class="nav-cta">Get a Quote</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="mobileNav('corporate')">Corporate Services</a>
+  <a onclick="mobileNav('franchise')">Franchise</a>
+  <a onclick="mobileNavScroll('corporate', '#contact')" class="mobile-cta">Get a Quote</a>
+</div>
 
 <!-- ════════════════════════════════════════ -->
 <!-- PAGE 1: CORPORATE -->
@@ -952,8 +1088,8 @@
       <h1>We Print<em>On Your Walls.</em></h1>
       <p>WallCraft Pro brings world-class vertical printing directly to your corporate location. Transform blank walls into powerful brand statements, immersive murals, and stunning environments — all without the mess or downtime.</p>
       <div class="hero-btns">
-        <button class="btn-primary" onclick="scrollTo('#contact')">Get a Custom Quote</button>
-        <button class="btn-ghost" onclick="scrollTo('#services')">See Our Services</button>
+        <button class="btn-primary" onclick="smoothScrollTo('#contact')">Get a Custom Quote</button>
+        <button class="btn-ghost" onclick="smoothScrollTo('#services')">See Our Services</button>
       </div>
     </div>
     <div class="hero-stats">
@@ -1015,7 +1151,8 @@
   <section class="process-section" id="process">
     <div class="section-tag">The Process</div>
     <div class="section-title">Simple From Start<br>to Stunning</div>
-    <div class="process-steps">
+    <!-- Desktop grid -->
+    <div class="process-steps desktop-only">
       <div class="process-step">
         <div class="step-circle">01</div>
         <h4>Consult</h4>
@@ -1035,6 +1172,25 @@
         <div class="step-circle">04</div>
         <h4>Wow</h4>
         <p>You walk in to a completely transformed space. No adhesives, no panels, no visible seams.</p>
+      </div>
+    </div>
+    <!-- Mobile carousel -->
+    <div class="carousel-wrapper mobile-only" id="processCarousel">
+      <div class="carousel-track" id="processTrack">
+        <div class="process-step"><div class="step-circle">01</div><h4>Consult</h4><p>We assess your space, understand your goals, and provide a detailed quote with no surprises.</p></div>
+        <div class="process-step"><div class="step-circle">02</div><h4>Design</h4><p>Our team creates or adapts artwork to your exact wall dimensions and brand guidelines.</p></div>
+        <div class="process-step"><div class="step-circle">03</div><h4>Print</h4><p>Our crew arrives on-site with professional equipment and prints directly on your walls — clean, fast, and quiet.</p></div>
+        <div class="process-step"><div class="step-circle">04</div><h4>Wow</h4><p>You walk in to a completely transformed space. No adhesives, no panels, no visible seams.</p></div>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" onclick="carouselPrev('processTrack','processDots')">&#8592;</button>
+        <button class="carousel-btn" onclick="carouselNext('processTrack','processDots',4)">&#8594;</button>
+      </div>
+      <div class="carousel-dots" id="processDots">
+        <div class="carousel-dot active" onclick="carouselGo('processTrack','processDots',0)"></div>
+        <div class="carousel-dot" onclick="carouselGo('processTrack','processDots',1)"></div>
+        <div class="carousel-dot" onclick="carouselGo('processTrack','processDots',2)"></div>
+        <div class="carousel-dot" onclick="carouselGo('processTrack','processDots',3)"></div>
       </div>
     </div>
   </section>
@@ -1079,7 +1235,8 @@
   <section class="testimonials-section">
     <div class="section-tag">Client Stories</div>
     <div class="section-title">Results That<br>Speak for Themselves</div>
-    <div class="testimonials-grid">
+    <!-- Desktop grid -->
+    <div class="testimonials-grid desktop-only">
       <div class="testimonial-card">
         <span class="quote-mark">"</span>
         <p>WallCraft Pro transformed our headquarters in two days. Our team walked in Monday morning and couldn't believe it was the same office. The quality is extraordinary.</p>
@@ -1097,6 +1254,23 @@
         <p>Our hotel lobby mural has become a genuine Instagram attraction. Guests photograph it constantly and it's driven a real bump in social media visibility for us.</p>
         <div class="testimonial-author">Priya L.</div>
         <div class="testimonial-role">General Manager, Boutique Hotel Group</div>
+      </div>
+    </div>
+    <!-- Mobile carousel -->
+    <div class="carousel-wrapper mobile-only" id="testimonialsCarousel">
+      <div class="carousel-track" id="testimonialsTrack">
+        <div class="testimonial-card"><span class="quote-mark">"</span><p>WallCraft Pro transformed our headquarters in two days. Our team walked in Monday morning and couldn't believe it was the same office. The quality is extraordinary.</p><div class="testimonial-author">Sarah M.</div><div class="testimonial-role">VP of Real Estate, Fortune 500 Retailer</div></div>
+        <div class="testimonial-card"><span class="quote-mark">"</span><p>We rolled out branded wall graphics to 47 franchise locations in under three weeks. The consistency and speed were unlike anything we'd seen before.</p><div class="testimonial-author">James T.</div><div class="testimonial-role">Director of Brand, National Franchise Group</div></div>
+        <div class="testimonial-card"><span class="quote-mark">"</span><p>Our hotel lobby mural has become a genuine Instagram attraction. Guests photograph it constantly and it's driven a real bump in social media visibility for us.</p><div class="testimonial-author">Priya L.</div><div class="testimonial-role">General Manager, Boutique Hotel Group</div></div>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" onclick="carouselPrev('testimonialsTrack','testimonialsDots')">&#8592;</button>
+        <button class="carousel-btn" onclick="carouselNext('testimonialsTrack','testimonialsDots',3)">&#8594;</button>
+      </div>
+      <div class="carousel-dots" id="testimonialsDots">
+        <div class="carousel-dot active" onclick="carouselGo('testimonialsTrack','testimonialsDots',0)"></div>
+        <div class="carousel-dot" onclick="carouselGo('testimonialsTrack','testimonialsDots',1)"></div>
+        <div class="carousel-dot" onclick="carouselGo('testimonialsTrack','testimonialsDots',2)"></div>
       </div>
     </div>
   </section>
@@ -1211,8 +1385,8 @@
       <h1 class="section-title" style="font-size: clamp(4rem, 8vw, 7.5rem); line-height: 0.95; margin-bottom: 1.5rem;">Own Your<br><span style="color: var(--gold);">Territory.</span><br>Build Your<br><span style="color: var(--gold);">Future.</span></h1>
       <p style="font-size: 1.05rem; line-height: 1.75; color: var(--light-gray); max-width: 520px; margin-bottom: 2.5rem;">Join the WallCraft Pro franchise network and build a six-figure wall printing business in your local market — with proven systems, premium equipment, and expert support behind you every step of the way.</p>
       <div class="hero-btns">
-        <button class="btn-primary" onclick="scrollTo('#franchise-contact')">Apply for a Franchise</button>
-        <button class="btn-ghost" onclick="scrollTo('#franchise-model')">See the Model</button>
+        <button class="btn-primary" onclick="smoothScrollTo('#franchise-contact')">Apply for a Franchise</button>
+        <button class="btn-ghost" onclick="smoothScrollTo('#franchise-model')">See the Model</button>
       </div>
     </div>
   </div>
@@ -1291,54 +1465,39 @@
     </div>
   </section>
 
-  <!-- TIERS -->
+  <!-- TERRITORY MODEL -->
   <section class="tiers-section">
-    <div class="section-tag">Investment Tiers</div>
-    <div class="section-title">Choose the Right<br>Entry Point for You</div>
-    <div class="tiers-grid">
-      <div class="tier-card">
-        <div class="tier-name">Starter</div>
-        <div class="tier-price">Investment from $35,000</div>
-        <ul class="tier-features">
-          <li>1 Professional Printing System</li>
-          <li>5-Day Operator Training</li>
-          <li>Starter Marketing Kit</li>
-          <li>3 Months 1-on-1 Support</li>
-          <li>Regional Territory Rights</li>
-          <li>Access to WCP Community</li>
-        </ul>
-        <button class="btn-ghost" onclick="scrollTo('#franchise-contact')" style="width: 100%; text-align: center;">Learn More</button>
+    <div class="section-tag">The Model</div>
+    <div class="section-title">Own Your Territory.<br>Keep What You Earn.</div>
+    <p class="section-sub" style="margin-top: 1rem; max-width: 640px;">WallCraft Pro franchises are built around exclusive territories — not packages or tiers. You pay a territory fee, we set you up completely, and then we grow together through a simple ongoing structure designed to reward your success.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem;" class="model-how-grid">
+      <div class="tier-card" style="border-top: 3px solid var(--gold);">
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🗺️</div>
+        <div class="tier-name">Territory Fee</div>
+        <p style="font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin: 1rem 0 1.5rem;">A one-time fee secures your exclusive local market. Pricing is based on territory size and population — smaller markets start lower, major metros are priced accordingly. Full details provided after your discovery call.</p>
+        <div style="font-size: 0.78rem; color: var(--gold); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Includes equipment, training & launch support</div>
       </div>
       <div class="tier-card featured">
-        <div class="tier-badge">Most Popular</div>
-        <div class="tier-name">Pro</div>
-        <div class="tier-price">Investment from $65,000</div>
-        <ul class="tier-features">
-          <li>2 Professional Printing Systems</li>
-          <li>10-Day Operator Training</li>
-          <li>Full Sales & Marketing Toolkit</li>
-          <li>6 Months 1-on-1 Support</li>
-          <li>Exclusive Metro Territory</li>
-          <li>Lead Generation Campaigns</li>
-          <li>Quarterly Business Reviews</li>
-        </ul>
-        <button class="btn-primary" onclick="scrollTo('#franchise-contact')" style="width: 100%; text-align: center;">Apply Now</button>
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🤝</div>
+        <div class="tier-name">Ongoing Support</div>
+        <p style="font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin: 1rem 0 1.5rem;">After launch, a modest monthly royalty keeps you inside the WallCraft Pro system — with continued coaching, updated marketing assets, tech platform access, and our growing franchisee network.</p>
+        <div style="font-size: 0.78rem; color: var(--gold); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Flat monthly fee · Kicks in after month 3</div>
       </div>
-      <div class="tier-card">
-        <div class="tier-name">Enterprise</div>
-        <div class="tier-price">Investment from $120,000</div>
-        <ul class="tier-features">
-          <li>4 Professional Printing Systems</li>
-          <li>Full Team Training Program</li>
-          <li>Dedicated Account Manager</li>
-          <li>12 Months Support + Coaching</li>
-          <li>Multi-Market Territory Rights</li>
-          <li>Co-branded Sales Campaigns</li>
-          <li>National Client Referrals</li>
-          <li>Priority Equipment Support</li>
-        </ul>
-        <button class="btn-ghost" onclick="scrollTo('#franchise-contact')" style="width: 100%; text-align: center;">Contact Us</button>
+      <div class="tier-card" style="border-top: 3px solid var(--gold);">
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">📈</div>
+        <div class="tier-name">Revenue Share</div>
+        <p style="font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin: 1rem 0 1.5rem;">A small percentage of your gross revenue aligns our incentives with yours. The more you earn, the more invested we are in your growth. It's how we stay motivated to keep delivering value long after launch.</p>
+        <div style="font-size: 0.78rem; color: var(--gold); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Competitive rate · Full details on request</div>
       </div>
+    </div>
+
+    <div style="background: var(--dark); border-left: 3px solid var(--gold); padding: 2rem 2.5rem; margin-top: 2px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+      <div>
+        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; margin-bottom: 0.4rem;">Ready to see the full investment details?</div>
+        <p style="font-size: 0.88rem; color: var(--gray);">Submit an inquiry and we'll share a complete breakdown — territory fees, royalty structure, projected ROI, and break-even timeline.</p>
+      </div>
+      <button class="btn-primary" onclick="smoothScrollTo('#franchise-contact')" style="white-space: nowrap; flex-shrink: 0;">Request Full Details →</button>
     </div>
   </section>
 
@@ -1382,10 +1541,10 @@
       <input type="tel" placeholder="Phone Number">
       <input type="text" placeholder="City & State / Region of Interest" required>
       <select required>
-        <option value="" disabled selected>Investment Tier Interest</option>
-        <option>Starter ($35,000+)</option>
-        <option>Pro ($65,000+)</option>
-        <option>Enterprise ($120,000+)</option>
+        <option value="" disabled selected>Market / Territory Size</option>
+        <option>Small Market (under 200K population)</option>
+        <option>Mid-Size Market (200K–750K)</option>
+        <option>Large Metro (750K+)</option>
         <option>Not Sure Yet</option>
       </select>
       <select>
@@ -1406,22 +1565,65 @@
     <div class="footer-links">
       <a onclick="showPage('corporate')">Corporate Services</a>
       <a onclick="showPage('franchise')">Franchise</a>
-      <a onclick="scrollTo('#franchise-contact')">Apply Now</a>
+      <a onclick="smoothScrollTo('#franchise-contact')">Apply Now</a>
     </div>
   </footer>
 
 </div>
 
 <script>
+
+  // ── CAROUSEL ──
+  const carouselState = {};
+  function carouselGo(trackId, dotsId, index) {
+    const track = document.getElementById(trackId);
+    const dots = document.getElementById(dotsId);
+    if (!track) return;
+    const items = track.children;
+    const total = items.length;
+    index = Math.max(0, Math.min(index, total - 1));
+    carouselState[trackId] = index;
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    if (dots) {
+      Array.from(dots.children).forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+  }
+  function carouselNext(trackId, dotsId, total) {
+    const cur = carouselState[trackId] || 0;
+    carouselGo(trackId, dotsId, (cur + 1) % total);
+  }
+  function carouselPrev(trackId, dotsId) {
+    const track = document.getElementById(trackId);
+    if (!track) return;
+    const total = track.children.length;
+    const cur = carouselState[trackId] || 0;
+    carouselGo(trackId, dotsId, (cur - 1 + total) % total);
+  }
+
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const burger = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function mobileNav(page) { closeMenu(); showPage(page); }
+  function mobileNavScroll(page, sel) { closeMenu(); showPageAndScroll(page, sel); }
+
   function showPage(page) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-' + page).classList.add('active');
     document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
     document.getElementById('nav-' + page).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  function scrollTo(selector) {
+  function smoothScrollTo(selector) {
     const el = document.querySelector(selector);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
